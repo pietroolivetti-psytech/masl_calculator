@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadoras: t-test e Cohen's d</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+
+  <style>
+    body {
+      background: #f5f5f7;
+    }
+
+    .page-header {
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+    }
+
+    .page-header p {
+      max-width: 640px;
+      margin: 0.5rem auto 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Cabeçalho da página -->
+    <header class="page-header text-center">
+      <h1>Calculadoras de teste t e tamanho de efeito</h1>
+      <p class="text-muted">
+        Insira os tamanhos de amostra, médias e desvios-padrão de dois grupos independentes
+        e use as calculadoras abaixo para obter a estatística t e o Cohen's d.
+      </p>
+    </header>
+
+    <!-- Card da calculadora de t-test -->
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Calculadora de t-test (médias, DP e n)</h2>
+          </div>
+          <div class="card-body">
+            <!-- Grupo 1 -->
+            <h3 class="h6 mb-3">Grupo 1 (por exemplo: Controle)</h3>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label for="n1" class="form-label">n₁ (número de participantes)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="n1"
+                  min="2"
+                  step="1"
+                  placeholder="ex: 49"
+                >
+              </div>
+              <div class="col-md-4">
+                <label for="mean1" class="form-label">Média (𝑥̄₁)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="mean1"
+                  step="0.01"
+                  placeholder="ex: 19.29"
+                >
+              </div>
+              <div class="col-md-4">
+                <label for="sd1" class="form-label">DP (s₁)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="sd1"
+                  min="0"
+                  step="0.01"
+                  placeholder="ex: 6.31"
+                >
+              </div>
+            </div>
+
+            <!-- Grupo 2 -->
+            <h3 class="h6 mb-3">Grupo 2 (por exemplo: Clínico / Intervenção)</h3>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <label for="n2" class="form-label">n₂ (número de participantes)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="n2"
+                  min="2"
+                  step="1"
+                  placeholder="ex: 36"
+                >
+              </div>
+              <div class="col-md-4">
+                <label for="mean2" class="form-label">Média (𝑥̄₂)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="mean2"
+                  step="0.01"
+                  placeholder="ex: 21.99"
+                >
+              </div>
+              <div class="col-md-4">
+                <label for="sd2" class="form-label">DP (s₂)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="sd2"
+                  min="0"
+                  step="0.01"
+                  placeholder="ex: 9.58"
+                >
+              </div>
+            </div>
+
+            <!-- Botões -->
+            <div class="d-flex gap-2 mb-3">
+              <button id="btn-calcular" class="btn btn-primary flex-grow-1">
+                Calcular t-test
+              </button>
+              <button id="btn-limpar" class="btn btn-outline-secondary">
+                Limpar
+              </button>
+            </div>
+
+            <!-- Resultado t-test -->
+            <div id="resultado" class="mt-3" aria-live="polite"></div>
+          </div>
+
+          <div class="card-footer small text-muted">
+            <ul class="mb-0">
+              <li>Pressupõe teste t para amostras independentes com variâncias iguais.</li>
+              <li>A diferença é calculada como <strong>Grupo 1 − Grupo 2</strong>.</li>
+              <li>Use este valor de t, junto com os graus de liberdade, para obter p-valor em outro software ou tabela.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card da calculadora de Cohen's d -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm">
+          <div class="card-header bg-secondary text-white">
+            <h2 class="h5 mb-0">Calculadora de Cohen's d</h2>
+          </div>
+          <div class="card-body">
+            <p class="text-muted small">
+              Esta calculadora reutiliza os mesmos valores de <strong>n, média e DP</strong> informados acima
+              para os dois grupos e calcula o tamanho de efeito padronizado (Cohen's d) usando o desvio-padrão combinado.
+            </p>
+
+            <div class="d-flex gap-2 mb-3">
+              <button id="btn-calcular-d" class="btn btn-secondary flex-grow-1">
+                Calcular Cohen's d
+              </button>
+            </div>
+
+            <!-- Resultado Cohen's d -->
+            <div id="resultado-d" class="mt-3" aria-live="polite"></div>
+          </div>
+
+          <div class="card-footer small text-muted">
+            <ul class="mb-0">
+              <li>d &asymp; 0.2 → efeito pequeno &middot; 0.5 → médio &middot; 0.8 → grande (regras gerais).</li>
+              <li>O sinal de d segue a diferença <strong>Grupo 1 − Grupo 2</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rodapé simples -->
+    <footer class="text-center text-muted mt-4 mb-3 small">
+      Feito para estudo e uso educacional. Verifique sempre os resultados.
+    </footer>
+  </div>
+
+  <!-- Bootstrap JS (bundle com Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Script das calculadoras -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const btnCalcular   = document.getElementById("btn-calcular");
+      const btnLimpar     = document.getElementById("btn-limpar");
+      const resultadoEl   = document.getElementById("resultado");
+
+      const btnCalcularD  = document.getElementById("btn-calcular-d");
+      const resultadoDEl  = document.getElementById("resultado-d");
+
+      // --- Funções de ajuda para a calculadora de t ---
+      function limparResultadoT() {
+        resultadoEl.innerHTML = "";
+      }
+
+      function mostrarErroT(mensagem) {
+        resultadoEl.innerHTML =
+          '<div class="alert alert-danger" role="alert">' +
+          mensagem +
+          "</div>";
+      }
+
+      function mostrarResultadoT(html) {
+        resultadoEl.innerHTML =
+          '<div class="alert alert-info" role="alert">' +
+          html +
+          "</div>";
+      }
+
+      // --- Funções de ajuda para a calculadora de d ---
+      function limparResultadoD() {
+        resultadoDEl.innerHTML = "";
+      }
+
+      function mostrarErroD(mensagem) {
+        resultadoDEl.innerHTML =
+          '<div class="alert alert-danger" role="alert">' +
+          mensagem +
+          "</div>";
+      }
+
+      function mostrarResultadoD(html) {
+        resultadoDEl.innerHTML =
+          '<div class="alert alert-info" role="alert">' +
+          html +
+          "</div>";
+      }
+
+      // --- Botão Calcular t-test ---
+      btnCalcular.addEventListener("click", function () {
+        limparResultadoT();
+        limparResultadoD(); // opcional: limpa d ao recalcular t
+
+        // Lê valores dos campos
+        const n1    = Number(document.getElementById("n1").value);
+        const mean1 = Number(document.getElementById("mean1").value);
+        const sd1   = Number(document.getElementById("sd1").value);
+
+        const n2    = Number(document.getElementById("n2").value);
+        const mean2 = Number(document.getElementById("mean2").value);
+        const sd2   = Number(document.getElementById("sd2").value);
+
+        // Validações simples
+        if (!n1 || !n2 || (mean1 === "" && mean1 !== 0) || (mean2 === "" && mean2 !== 0) || sd1 < 0 || sd2 < 0) {
+          mostrarErroT("Preencha todos os campos com valores válidos.");
+          return;
+        }
+
+        if (n1 < 2 || n2 < 2) {
+          mostrarErroT("Cada grupo deve ter pelo menos 2 participantes.");
+          return;
+        }
+
+        if (sd1 === 0 && sd2 === 0) {
+          mostrarErroT("Os desvios-padrão não podem ser ambos zero.");
+          return;
+        }
+
+        // Cálculo do desvio-padrão combinado (pooled SD)
+        const df = n1 + n2 - 2;
+        const numeradorSp =
+          (n1 - 1) * sd1 * sd1 +
+          (n2 - 1) * sd2 * sd2;
+        const sp = Math.sqrt(numeradorSp / df);
+
+        // Erro padrão da diferença
+        const se = sp * Math.sqrt(1 / n1 + 1 / n2);
+
+        if (!isFinite(se) || se === 0) {
+          mostrarErroT("Não foi possível calcular o erro padrão. Verifique os valores.");
+          return;
+        }
+
+        // Estatística t (Grupo 1 - Grupo 2)
+        const t = (mean1 - mean2) / se;
+
+        const htmlResultado = `
+          <strong>Resultados do t-test</strong><br>
+          t = ${t.toFixed(3)}<br>
+          Graus de liberdade (df) = ${df}<br>
+          Desvio-padrão combinado (s<sub>p</sub>) = ${sp.toFixed(3)}<br>
+          Erro padrão da diferença (SE) = ${se.toFixed(3)}<br>
+          <small class="text-muted">
+            Sinal de t: positivo se o Grupo 1 tiver média maior que o Grupo 2 (na métrica usada).
+          </small>
+        `;
+
+        mostrarResultadoT(htmlResultado);
+      });
+
+      // --- Botão Limpar (zera tudo) ---
+      btnLimpar.addEventListener("click", function () {
+        document.getElementById("n1").value = "";
+        document.getElementById("mean1").value = "";
+        document.getElementById("sd1").value = "";
+
+        document.getElementById("n2").value = "";
+        document.getElementById("mean2").value = "";
+        document.getElementById("sd2").value = "";
+
+        limparResultadoT();
+        limparResultadoD();
+      });
+
+      // --- Botão Calcular Cohen's d ---
+      btnCalcularD.addEventListener("click", function () {
+        limparResultadoD();
+
+        // Lê valores dos mesmos campos usados pelo t-test
+        const n1    = Number(document.getElementById("n1").value);
+        const mean1 = Number(document.getElementById("mean1").value);
+        const sd1   = Number(document.getElementById("sd1").value);
+
+        const n2    = Number(document.getElementById("n2").value);
+        const mean2 = Number(document.getElementById("mean2").value);
+        const sd2   = Number(document.getElementById("sd2").value);
+
+        // Validações simples (repetidas aqui para garantir)
+        if (!n1 || !n2 || (mean1 === "" && mean1 !== 0) || (mean2 === "" && mean2 !== 0) || sd1 < 0 || sd2 < 0) {
+          mostrarErroD("Preencha todos os campos de n, média e DP na calculadora de cima.");
+          return;
+        }
+
+        if (n1 < 2 || n2 < 2) {
+          mostrarErroD("Cada grupo deve ter pelo menos 2 participantes.");
+          return;
+        }
+
+        if (sd1 === 0 && sd2 === 0) {
+          mostrarErroD("Os desvios-padrão não podem ser ambos zero.");
+          return;
+        }
+
+        // Cálculo do desvio-padrão combinado (pooled SD)
+        const df = n1 + n2 - 2;
+        const numeradorSp =
+          (n1 - 1) * sd1 * sd1 +
+          (n2 - 1) * sd2 * sd2;
+        const sp = Math.sqrt(numeradorSp / df);
+
+        if (!isFinite(sp) || sp === 0) {
+          mostrarErroD("Não foi possível calcular o desvio-padrão combinado. Verifique os valores.");
+          return;
+        }
+
+        // Cohen's d (Grupo 1 - Grupo 2 / sp)
+        const d = (mean1 - mean2) / sp;
+
+        // Interpretação simples
+        const ad = Math.abs(d);
+        let interpretacao = "efeito muito pequeno/negligenciável";
+
+        if (ad >= 0.2 && ad < 0.5) {
+          interpretacao = "efeito pequeno";
+        } else if (ad >= 0.5 && ad < 0.8) {
+          interpretacao = "efeito médio";
+        } else if (ad >= 0.8) {
+          interpretacao = "efeito grande";
+        }
+
+        const htmlResultadoD = `
+          <strong>Resultados de Cohen's d</strong><br>
+          d = ${d.toFixed(3)}<br>
+          Desvio-padrão combinado (s<sub>p</sub>) = ${sp.toFixed(3)}<br>
+          <em>Interpretação aproximada:</em> ${interpretacao}.<br>
+          <small class="text-muted">
+            Sinal de d segue a diferença Grupo 1 − Grupo 2. Considere o contexto substantivo ao interpretar.
+          </small>
+        `;
+
+        mostrarResultadoD(htmlResultadoD);
+      });
+    });
+  </script>
+</body>
+</html>
