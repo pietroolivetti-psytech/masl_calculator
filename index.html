@@ -185,9 +185,196 @@
       </div>
     </div>
 
+	    <!-- Card da calculadora de Cohen's d a partir de t -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm">
+          <div class="card-header bg-dark text-white">
+            <h2 class="h5 mb-0">Cohen's d a partir de t e n</h2>
+          </div>
+          <div class="card-body">
+            <p class="text-muted small">
+              Use esta calculadora quando você já tem o valor de <strong>t</strong> de um teste t para
+              amostras independentes e o número de participantes em cada grupo. O cálculo usa:
+              <code>d = t × √(1/n₁ + 1/n₂)</code>.
+            </p>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label for="t_value" class="form-label">t (teste t)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="t_value"
+                  step="0.001"
+                  placeholder="ex: -1.660"
+                >
+              </div>
+              <div class="col-md-4">
+                <label for="n1_t" class="form-label">n₁ (Grupo 1)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="n1_t"
+                  min="2"
+                  step="1"
+                  placeholder="ex: 35"
+                >
+              </div>
+              <div class="col-md-4">
+                <label for="n2_t" class="form-label">n₂ (Grupo 2)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="n2_t"
+                  min="2"
+                  step="1"
+                  placeholder="ex: 42"
+                >
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-3">
+              <button id="btn-calcular-d-t" class="btn btn-dark flex-grow-1">
+                Calcular Cohen's d a partir de t
+              </button>
+            </div>
+
+            <div id="resultado-d-t" class="mt-3" aria-live="polite"></div>
+          </div>
+
+          <div class="card-footer small text-muted">
+            <ul class="mb-0">
+              <li>Pressupõe teste t para amostras independentes.</li>
+              <li>O sinal de d acompanha o sinal de t.</li>
+              <li>As regras gerais de interpretação (0.2, 0.5, 0.8) ainda se aplicam.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+	    <!-- Card da calculadora r → d -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm">
+          <div class="card-header bg-info text-white">
+            <h2 class="h5 mb-0">Converter r para d (Cohen's d)</h2>
+          </div>
+
+          <div class="card-body">
+            <p class="text-muted small">
+              Conversão clássica entre correlação (r) e tamanho de efeito padronizado (d):<br>
+              <code>d = (2r) / √(1 - r²)</code>
+            </p>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="r_value" class="form-label">r (correlação)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="r_value"
+                  min="-1"
+                  max="1"
+                  step="0.001"
+                  placeholder="ex: 0.35"
+                >
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-3">
+              <button id="btn-calcular-r-d" class="btn btn-info text-white flex-grow-1">
+                Converter r → d
+              </button>
+            </div>
+
+            <div id="resultado-r-d" class="mt-3" aria-live="polite"></div>
+          </div>
+
+          <div class="card-footer small text-muted">
+            <ul class="mb-0">
+              <li>O sinal de d acompanha o sinal de r.</li>
+              <li>Válido para conversões padrão usadas em meta-análise.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card da calculadora d → g (Hedges) -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm">
+          <div class="card-header bg-warning">
+            <h2 class="h5 mb-0">Converter d → g de Hedges</h2>
+          </div>
+
+          <div class="card-body">
+            <p class="text-muted small">
+              Hedges g corrige o viés do d de Cohen em amostras pequenas.<br>
+              <code>g = d × (1 − 3 / (4·df − 1)), df = n₁ + n₂ − 2</code>
+            </p>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label for="d_value" class="form-label">d (Cohen)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="d_value"
+                  step="0.001"
+                  placeholder="ex: 0.52"
+                >
+              </div>
+
+              <div class="col-md-4">
+                <label for="n1_g" class="form-label">n₁ (Grupo 1)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="n1_g"
+                  min="2"
+                  step="1"
+                  placeholder="ex: 35"
+                >
+              </div>
+
+              <div class="col-md-4">
+                <label for="n2_g" class="form-label">n₂ (Grupo 2)</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="n2_g"
+                  min="2"
+                  step="1"
+                  placeholder="ex: 42"
+                >
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 mb-3">
+              <button id="btn-calcular-dg" class="btn btn-warning flex-grow-1">
+                Converter d → g de Hedges
+              </button>
+            </div>
+
+            <div id="resultado-dg" class="mt-3" aria-live="polite"></div>
+          </div>
+
+          <div class="card-footer small text-muted">
+            <ul class="mb-0">
+              <li>g ≈ d quando n é grande.</li>
+              <li>Quanto menores as amostras, maior a correção J.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Rodapé simples -->
     <footer class="text-center text-muted mt-4 mb-3 small">
-      Feito para estudo e uso educacional. Verifique sempre os resultados.
+      Feito por Pietro Olivetti (+AI) para estudo e uso educacional. Verifique sempre os resultados.
     </footer>
   </div>
 
@@ -207,6 +394,13 @@
 
       const btnCalcularD  = document.getElementById("btn-calcular-d");
       const resultadoDEl  = document.getElementById("resultado-d");
+
+      const btnCalcularDFromT = document.getElementById("btn-calcular-d-t");
+      const resultadoDFromTEl = document.getElementById("resultado-d-t");
+      const btnCalcularRtoD = document.getElementById("btn-calcular-r-d");
+      const resultadoRtoDEl = document.getElementById("resultado-r-d");
+
+
 
       // --- Funções de ajuda para a calculadora de t ---
       function limparResultadoT() {
@@ -245,6 +439,44 @@
           html +
           "</div>";
       }
+
+	        function limparResultadoDFromT() {
+        resultadoDFromTEl.innerHTML = "";
+      }
+
+      function mostrarErroDFromT(mensagem) {
+        resultadoDFromTEl.innerHTML =
+          '<div class="alert alert-danger" role="alert">' +
+          mensagem +
+          "</div>";
+      }
+
+      function mostrarResultadoDFromT(html) {
+        resultadoDFromTEl.innerHTML =
+          '<div class="alert alert-info" role="alert">' +
+          html +
+          "</div>";
+      }
+
+      function limparResultadoRtoD() {
+        resultadoRtoDEl.innerHTML = "";
+      }
+
+      function mostrarErroRtoD(mensagem) {
+        resultadoRtoDEl.innerHTML =
+          '<div class="alert alert-danger" role="alert">' +
+          mensagem +
+          "</div>";
+      }
+
+      function mostrarResultadoRtoD(html) {
+        resultadoRtoDEl.innerHTML =
+          '<div class="alert alert-info" role="alert">' +
+          html +
+          "</div>";
+      }
+
+
 
       // --- Botão Calcular t-test ---
       btnCalcular.addEventListener("click", function () {
@@ -306,6 +538,94 @@
         `;
 
         mostrarResultadoT(htmlResultado);
+      });
+
+	        btnCalcularDFromT.addEventListener("click", function () {
+        limparResultadoDFromT();
+
+        const tValue = Number(document.getElementById("t_value").value);
+        const n1_t   = Number(document.getElementById("n1_t").value);
+        const n2_t   = Number(document.getElementById("n2_t").value);
+
+        if (!tValue && tValue !== 0) {
+          mostrarErroDFromT("Informe um valor numérico para t.");
+          return;
+        }
+
+        if (!n1_t || !n2_t || n1_t < 2 || n2_t < 2) {
+          mostrarErroDFromT("Informe n₁ e n₂ válidos (pelo menos 2 participantes em cada grupo).");
+          return;
+        }
+
+        const seFactor = Math.sqrt(1 / n1_t + 1 / n2_t);
+        if (!isFinite(seFactor) || seFactor === 0) {
+          mostrarErroDFromT("Não foi possível calcular √(1/n₁ + 1/n₂). Verifique os valores.");
+          return;
+        }
+
+        const d = tValue * seFactor;
+
+        const ad = Math.abs(d);
+        let interpretacao = "efeito muito pequeno/negligenciável";
+
+        if (ad >= 0.2 && ad < 0.5) {
+          interpretacao = "efeito pequeno";
+        } else if (ad >= 0.5 && ad < 0.8) {
+          interpretacao = "efeito médio";
+        } else if (ad >= 0.8) {
+          interpretacao = "efeito grande";
+        }
+
+        const htmlResultado = `
+          <strong>Resultados de Cohen's d a partir de t</strong><br>
+          d = ${d.toFixed(3)}<br>
+          <em>Interpretação aproximada:</em> ${interpretacao}.<br>
+          <small class="text-muted">
+            Fórmula: d = t × √(1/n₁ + 1/n₂). O sinal de d é o mesmo de t.
+          </small>
+        `;
+
+        mostrarResultadoDFromT(htmlResultado);
+      });
+
+      btnCalcularRtoD.addEventListener("click", function () {
+        limparResultadoRtoD();
+
+        const r = Number(document.getElementById("r_value").value);
+
+        if (!isFinite(r) || r <= -1 || r >= 1) {
+          mostrarErroRtoD("r deve estar entre -1 e 1 (excluindo exatamente -1 e 1).");
+          return;
+        }
+
+        const denom = Math.sqrt(1 - r * r);
+
+        if (denom === 0) {
+          mostrarErroRtoD("Não é possível converter r = ±1 (denominador zero).");
+          return;
+        }
+
+        const d = (2 * r) / denom;
+
+        const ad = Math.abs(d);
+        let interpretacao = "efeito muito pequeno/negligenciável";
+
+        if (ad >= 0.2 && ad < 0.5) {
+          interpretacao = "efeito pequeno";
+        } else if (ad >= 0.5 && ad < 0.8) {
+          interpretacao = "efeito médio";
+        } else if (ad >= 0.8) {
+          interpretacao = "efeito grande";
+        }
+
+        const html = `
+          <strong>Conversão r → d</strong><br>
+          d = ${d.toFixed(3)}<br>
+          <em>Interpretação aproximada:</em> ${interpretacao}.<br>
+          <small class="text-muted">Fórmula: d = (2r) / √(1 - r²)</small>
+        `;
+
+        mostrarResultadoRtoD(html);
       });
 
       // --- Botão Limpar (zera tudo) ---
@@ -390,7 +710,10 @@
 
         mostrarResultadoD(htmlResultadoD);
       });
+	  
     });
+
+	
   </script>
 </body>
 </html>
