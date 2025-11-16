@@ -398,6 +398,8 @@
       const btnCalcularRtoD = document.getElementById("btn-calcular-r-d");
       const resultadoRtoDEl = document.getElementById("resultado-r-d");
 
+      const btnCalcularDG = document.getElementById("btn-calcular-dg");
+      const resultadoDGEl = document.getElementById("resultado-dg");
 
 
       // --- Funções de ajuda para a calculadora de t ---
@@ -474,6 +476,19 @@
           "</div>";
       }
 
+      function limparResultadoDG() {
+        resultadoDGEl.innerHTML = "";
+      }
+
+      function mostrarErroDG(msg) {
+        resultadoDGEl.innerHTML =
+          '<div class="alert alert-danger" role="alert">' + msg + "</div>";
+      }
+
+      function mostrarResultadoDG(html) {
+        resultadoDGEl.innerHTML =
+          '<div class="alert alert-info" role="alert">' + html + "</div>";
+      }
 
 
       // --- Botão Calcular t-test ---
@@ -626,6 +641,41 @@
         mostrarResultadoRtoD(html);
       });
 
+	        btnCalcularDG.addEventListener("click", function () {
+        limparResultadoDG();
+
+        const d  = Number(document.getElementById("d_value").value);
+        const n1 = Number(document.getElementById("n1_g").value);
+        const n2 = Number(document.getElementById("n2_g").value);
+
+        if (!isFinite(d)) {
+          mostrarErroDG("Digite um valor numérico para d.");
+          return;
+        }
+
+        if (!n1 || !n2 || n1 < 2 || n2 < 2) {
+          mostrarErroDG("n₁ e n₂ devem ser ≥ 2.");
+          return;
+        }
+
+        const df = n1 + n2 - 2;
+        const j  = 1 - (3 / (4 * df - 1));
+
+        const g = j * d;
+
+        const html = `
+          <strong>Resultado: g de Hedges</strong><br>
+          g = ${g.toFixed(4)}<br>
+          <small class="text-muted">
+            df = ${df}, J = ${j.toFixed(4)}<br>
+            Fórmula: g = d × (1 − 3 / (4·df − 1))
+          </small>
+        `;
+
+        mostrarResultadoDG(html);
+      });
+
+
       // --- Botão Limpar (zera tudo) ---
       btnLimpar.addEventListener("click", function () {
         document.getElementById("n1").value = "";
@@ -715,4 +765,6 @@
   </script>
 </body>
 </html>
+
+
 
