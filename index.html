@@ -40,8 +40,7 @@
     <header class="page-header text-center">
       <h1>Calculadoras de teste t e tamanho de efeito</h1>
       <p class="text-muted">
-        Insira os tamanhos de amostra, médias e desvios-padrão de dois grupos independentes
-        e use as calculadoras abaixo para obter a estatística t e o Cohen's d.
+        Calculadoras para obter a estatística t, o d de cohen e o g de Hedges a partir de alguns dados.
       </p>
     </header>
 
@@ -143,7 +142,6 @@
 
           <div class="card-footer small text-muted">
             <ul class="mb-0">
-              <li>Pressupõe teste t para amostras independentes com variâncias iguais.</li>
               <li>A diferença é calculada como <strong>Grupo 1 − Grupo 2</strong>.</li>
               <li>Use este valor de t, junto com os graus de liberdade, para obter p-valor em outro software ou tabela.</li>
             </ul>
@@ -157,12 +155,12 @@
       <div class="col-lg-8 col-xl-7">
         <div class="card shadow-sm">
           <div class="card-header bg-secondary text-white">
-            <h2 class="h5 mb-0">Calculadora de Cohen's d</h2>
+            <h2 class="h5 mb-0">Calculadora de d de Cohen</h2>
           </div>
           <div class="card-body">
             <p class="text-muted small">
               Esta calculadora reutiliza os mesmos valores de <strong>n, média e DP</strong> informados acima
-              para os dois grupos e calcula o tamanho de efeito padronizado (Cohen's d) usando o desvio-padrão combinado.
+              para os dois grupos e calcula o tamanho de efeito (d de Cohen) usando o desvio-padrão combinado.
             </p>
 
             <div class="d-flex gap-2 mb-3">
@@ -190,7 +188,7 @@
       <div class="col-lg-8 col-xl-7">
         <div class="card shadow-sm">
           <div class="card-header bg-dark text-white">
-            <h2 class="h5 mb-0">Cohen's d a partir de t e n</h2>
+            <h2 class="h5 mb-0">Obter o d de Cohen a partir do valor t e tamnho dos grupos</h2>
           </div>
           <div class="card-body">
             <p class="text-muted small">
@@ -236,7 +234,7 @@
 
             <div class="d-flex gap-2 mb-3">
               <button id="btn-calcular-d-t" class="btn btn-dark flex-grow-1">
-                Calcular Cohen's d a partir de t
+                Calcular o d de cohen
               </button>
             </div>
 
@@ -264,7 +262,7 @@
 
           <div class="card-body">
             <p class="text-muted small">
-              Conversão clássica entre correlação (r) e tamanho de efeito padronizado (d):<br>
+              Conversão clássica entre correlação (r) e tamanho de efeito (d):<br>
               <code>d = (2r) / √(1 - r²)</code>
             </p>
 
@@ -717,3 +715,4 @@
   </script>
 </body>
 </html>
+
